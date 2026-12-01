@@ -53,9 +53,8 @@ describe Slang::Compiler do
     # The program still holds the global session, so releasing it after the
     # compiler (explicitly, or later from the GC) is safe.
     program.close
-    orphan = compiler.program(MATERIAL, search_paths: [FIXTURES])
-    orphan.entry_points.size.should eq(2)
-    orphan = nil
+    # Neither the compiler nor the program is referenced after this line.
+    compiler.program(MATERIAL, search_paths: [FIXTURES]).entry_points.size.should eq(2)
     GC.collect
   end
 end
