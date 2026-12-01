@@ -50,6 +50,13 @@ describe Slang::Compiler do
     expect_raises(Slang::Error, /closed/) { closed.program(MATERIAL) }
     expect_raises(Slang::Error, /closed/) { program.spirv(0) }
     closed.close
+    # The program still holds the global session, so releasing it after the
+    # compiler (explicitly, or later from the GC) is safe.
+    program.close
+    orphan = compiler.program(MATERIAL, search_paths: [FIXTURES])
+    orphan.entry_points.size.should eq(2)
+    orphan = nil
+    GC.collect
   end
 end
 

@@ -16,6 +16,10 @@ struct garnet_slang_compiler {
 };
 
 struct garnet_slang_program {
+    // Sessions do not keep their global session alive, so each program holds
+    // a reference of its own. Declared first, it is released last, after the
+    // session, even when the compiler was destroyed before the program.
+    ComPtr<slang::IGlobalSession> global;
     ComPtr<slang::ISession> session;
     ComPtr<slang::IComponentType> linked;
     slang::ProgramLayout* layout = nullptr;
@@ -125,6 +129,7 @@ int32_t garnet_slang_program_create(garnet_slang_compiler* compiler, const garne
 
     auto* created = new (std::nothrow) garnet_slang_program();
     if (!created) return SLANG_E_OUT_OF_MEMORY;
+    created->global = compiler->global;
     SlangResult result = compiler->global->createSession(desc, created->session.writeRef());
     if (SLANG_FAILED(result)) {
         delete created;
