@@ -2,14 +2,14 @@
   {% native = "#{__DIR__}/../native" %}
   {% library = "#{native.id}/vendor/slang-#{read_file("#{native.id}/SLANG_VERSION").strip.id}/lib" %}
   {% if flag?(:darwin) %}
-    @[Link(ldflags: "{{native.id}}/libgarnet-slang.a -L{{library.id}} -lslang-compiler -Wl,-rpath,{{library.id}}")]
+    @[Link(ldflags: "{{ native.id }}/libgarnet-slang.a -L{{ library.id }} -lslang-compiler -Wl,-rpath,{{ library.id }}")]
     @[Link("c++")]
   {% elsif flag?(:win32) %}
     # Windows has no rpath: slang-compiler.dll (in the release's bin/) must be
     # beside the executable or on PATH.
-    @[Link(ldflags: "{{native.id}}/garnet-slang.lib {{library.id}}/slang-compiler.lib")]
+    @[Link(ldflags: "{{ native.id }}/garnet-slang.lib {{ library.id }}/slang-compiler.lib")]
   {% else %}
-    @[Link(ldflags: "{{native.id}}/libgarnet-slang.a -L{{library.id}} -lslang-compiler -Wl,-rpath,{{library.id}} -lstdc++")]
+    @[Link(ldflags: "{{ native.id }}/libgarnet-slang.a -L{{ library.id }} -lslang-compiler -Wl,-rpath,{{ library.id }} -lstdc++")]
   {% end %}
   # Raw bindings to Garnet's C shim over Slang (`native/garnet_slang.h`).
   #
