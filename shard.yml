@@ -1,0 +1,11 @@
+name: slang
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+description: In-process Slang shader compilation to SPIR-V with reflection
+scripts:
+  postinstall: make -C native
+development_dependencies:
+  spirv:
+    github: garnet-engine/spirv.cr
+    branch: main

@@ -1,0 +1,5 @@
+Slang https://github.com/shader-slang/slang
+release v2026.21 (prebuilt; fetched by fetch.sh, SHA-256 verified per platform)
+Apache-2.0 WITH LLVM-exception; the release's LICENSE and third-party notices
+are unpacked into vendor/slang-VERSION. Only shim.cpp and garnet_slang.h are
+Garnet code.
