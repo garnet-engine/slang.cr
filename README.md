@@ -10,7 +10,10 @@ dependencies:
     github: garnet-engine/slang.cr
 ```
 
-`shards install` runs `make -C native`. `native/fetch.sh` downloads the pinned prebuilt Slang release (`native/SLANG_VERSION`, currently 2026.21) for macOS (arm64, x86_64) or Linux (x86_64, aarch64), checks its SHA-256 against the digest recorded in the script, and unpacks it into `native/vendor/`. The shim is then compiled against its headers. Programs link `libslang-compiler` dynamically with an rpath to that directory. A C++17 compiler, `make`, `curl` and `tar` are required. Windows is not yet supported by the fetch script.
+`shards install` runs `make -C native`. `native/fetch.sh` downloads the pinned prebuilt Slang release (`native/SLANG_VERSION`, currently 2026.21) for macOS (arm64, x86_64), Linux (x86_64, aarch64) or Windows (x86_64, arm64), checks its SHA-256 against the digest recorded in the script, and unpacks it into `native/vendor/`. The shim is then compiled against its headers. A C++17 compiler, `make`, `curl` and `tar` are required.
+
+- **macOS and Linux:** programs link `libslang-compiler` dynamically with an rpath to the release's `lib/`.
+- **Windows:** build from a Visual Studio developer environment (so `cl` and `lib` are on PATH) with GNU make and Git Bash; the shim is compiled with MSVC against the dynamic CRT. Windows has no rpath, so put the release's `bin/` (holding `slang-compiler.dll`) on PATH or beside the executable. CI runs this on `windows-latest`.
 
 ## Usage
 
