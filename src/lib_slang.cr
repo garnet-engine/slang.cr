@@ -1,5 +1,6 @@
 {% begin %}
-  {% native = "#{__DIR__}/../native" %}
+  # Forward slashes: Windows backslashes would read as escapes in the strings below.
+  {% native = "#{__DIR__}/../native".gsub(/\\/, "/") %}
   {% library = "#{native.id}/vendor/slang-#{read_file("#{native.id}/SLANG_VERSION").strip.id}/lib" %}
   {% if flag?(:darwin) %}
     @[Link(ldflags: "{{ native.id }}/libgarnet-slang.a -L{{ library.id }} -lslang-compiler -Wl,-rpath,{{ library.id }}")]
